@@ -1,6 +1,7 @@
 #pragma once
 #include "Component.h"
 
+// ram. type is DDR4 or DDR5 and has to match what the motherboard supports
 class RAM : public Component
 {
 private:

@@ -1,5 +1,6 @@
 #include "../include/PCBuild.h"
 
+// every part starts as nullptr (nothing picked)
 PCBuild::PCBuild(string name)
     : name(name), processor(nullptr), motherboard(nullptr), graphicsCard(nullptr),
       ram(nullptr), storage(nullptr), powerSupply(nullptr), pcCase(nullptr)
@@ -13,9 +14,13 @@ string PCBuild::getName() const
 
 void PCBuild::setName(string name)
 {
+    // empty name isn't allowed, keep the old one
+    if (name.empty())
+        return;
     this->name = name;
 }
 
+// setters just store the pointer. passing nullptr removes the part
 void PCBuild::setProcessor(Processor *processor)
 {
     this->processor = processor;
@@ -86,12 +91,14 @@ PCCase *PCBuild::getPCCase() const
     return pcCase;
 }
 
+// true only when all 7 parts are picked
 bool PCBuild::isComplete() const
 {
     return processor != nullptr && motherboard != nullptr && graphicsCard != nullptr &&
            ram != nullptr && storage != nullptr && powerSupply != nullptr && pcCase != nullptr;
 }
 
+// adds up the price of every part that is picked
 double PCBuild::calculateTotal() const
 {
     double total = 0;
@@ -112,11 +119,13 @@ double PCBuild::calculateTotal() const
     return total;
 }
 
+// taxRate is in percent, 10 means 10%
 double PCBuild::calculateTotal(double taxRate) const
 {
     return calculateTotal() * (1 + taxRate / 100);
 }
 
+// full details, one line per part
 void PCBuild::display() const
 {
     cout << "Build: " << name << endl;
@@ -166,6 +175,7 @@ void PCBuild::display() const
     cout << "Total: $" << calculateTotal() << endl;
 }
 
+// the build with the bigger total is "greater"
 bool PCBuild::operator>(const PCBuild &other) const
 {
     return calculateTotal() > other.calculateTotal();

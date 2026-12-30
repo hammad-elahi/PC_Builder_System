@@ -4,6 +4,7 @@ BuildManager::BuildManager() : buildCount(0)
 {
 }
 
+// uses the first empty slot, nullptr if all slots are taken
 PCBuild *BuildManager::createBuild(string name)
 {
     if (buildCount >= MAX_BUILDS)
@@ -26,6 +27,7 @@ int BuildManager::getBuildCount() const
     return buildCount;
 }
 
+// moves every build after the deleted one a place to the left, to close the gap
 bool BuildManager::deleteBuild(int index)
 {
     if (index < 0 || index >= buildCount)
@@ -53,6 +55,7 @@ void BuildManager::listBuilds() const
     }
 }
 
+// shows both builds, then says which one costs more
 void BuildManager::compareBuilds(int first, int second) const
 {
     if (first < 0 || first >= buildCount || second < 0 || second >= buildCount)

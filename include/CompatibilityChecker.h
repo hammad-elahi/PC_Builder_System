@@ -1,6 +1,8 @@
 #pragma once
 #include "PCBuild.h"
 
+// checks if the parts of a build work together.
+// the single checks are private, only checkAll is public
 class CompatibilityChecker
 {
 private:

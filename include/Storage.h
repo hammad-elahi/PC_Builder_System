@@ -1,6 +1,7 @@
 #pragma once
 #include "Component.h"
 
+// storage drive. type is SSD or HDD, capacity is in GB
 class Storage : public Component
 {
 private:

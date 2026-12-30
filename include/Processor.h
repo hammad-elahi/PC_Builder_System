@@ -1,6 +1,7 @@
 #pragma once
 #include "Component.h"
 
+// a cpu. its socket has to match the motherboard's socket
 class Processor : public Component
 {
 private:

@@ -1,21 +1,26 @@
+// main.cpp: the menu and a few helper functions.
+// the real work is done by the classes (Catalogue, PCBuild, BuildManager, CompatibilityChecker)
+
 #include <iostream>
 #include <string>
+#include <iomanip>
 #include "include/Catalogue.h"
 #include "include/BuildManager.h"
 #include "include/CompatibilityChecker.h"
 
-// reads a whole number safely, keeps asking until the input is valid
+// asks for a number and keeps asking until the user types a real one.
+// without this, typing a letter would break cin and the menu would loop forever
 int readNumber(string prompt)
 {
     int number;
     cout << prompt;
     while (!(cin >> number))
     {
-        cin.clear();
-        cin.ignore(10000, '\n');
+        cin.clear();           // reset cin after the bad input
+        cin.ignore(100, '\n'); // throw away what was typed
         cout << "Please enter a number: ";
     }
-    cin.ignore(10000, '\n');
+    cin.ignore(100, '\n'); // throw away the leftover enter key
     return number;
 }
 
@@ -35,6 +40,7 @@ void showMenu()
     cout << "0. Exit" << endl;
 }
 
+// prints every part type, used by menu option 1
 void showCatalogue(Catalogue &catalogue)
 {
     catalogue.displayProcessors();
@@ -52,6 +58,8 @@ void showCatalogue(Catalogue &catalogue)
     catalogue.displayPCCases();
 }
 
+// shows the list, asks for a number and gives the build a pointer to that part.
+// the other select functions below do the same for their part
 void selectProcessor(PCBuild *build, Catalogue &catalogue)
 {
     catalogue.displayProcessors();
@@ -129,6 +137,7 @@ void selectPCCase(PCBuild *build, Catalogue &catalogue)
         build->setPCCase(chosen);
 }
 
+// goes through all 7 part types one by one when creating a build
 void chooseAllParts(PCBuild *build, Catalogue &catalogue)
 {
     selectProcessor(build, catalogue);
@@ -159,6 +168,7 @@ int pickBuild(BuildManager &manager)
     return number - 1;
 }
 
+// replace or remove one part of a build
 void editBuild(PCBuild *build, Catalogue &catalogue)
 {
     cout << "1. Processor" << endl;
@@ -239,9 +249,13 @@ void editBuild(PCBuild *build, Catalogue &catalogue)
 
 int main()
 {
+    // these three live for the whole program
     Catalogue catalogue;
     BuildManager manager;
     CompatibilityChecker checker;
+
+    // show prices with 2 decimals, like $229.00
+    cout << fixed << setprecision(2);
 
     int choice;
     do
@@ -251,16 +265,21 @@ int main()
 
         switch (choice)
         {
-        case 1:
+        case 1: // browse catalogue
         {
             showCatalogue(catalogue);
             break;
         }
-        case 2:
+        case 2: // create a build
         {
             string name;
-            cout << "Build name: ";
-            getline(cin, name);
+            do
+            {
+                cout << "Build name: ";
+                getline(cin, name);
+                if (name.empty())
+                    cout << "Name can't be empty." << endl;
+            } while (name.empty());
             PCBuild *build = manager.createBuild(name);
             if (build == nullptr)
             {
@@ -274,19 +293,19 @@ int main()
             }
             break;
         }
-        case 3:
+        case 3: // view builds
         {
             manager.listBuilds();
             break;
         }
-        case 4:
+        case 4: // edit a build
         {
             int index = pickBuild(manager);
             if (index != -1)
                 editBuild(manager.getBuild(index), catalogue);
             break;
         }
-        case 5:
+        case 5: // delete a build
         {
             int index = pickBuild(manager);
             if (index != -1)
@@ -296,14 +315,14 @@ int main()
             }
             break;
         }
-        case 6:
+        case 6: // check compatibility
         {
             int index = pickBuild(manager);
             if (index != -1)
                 checker.checkAll(*manager.getBuild(index));
             break;
         }
-        case 7:
+        case 7: // cost, with and without tax
         {
             int index = pickBuild(manager);
             if (index != -1)
@@ -324,7 +343,7 @@ int main()
             }
             break;
         }
-        case 8:
+        case 8: // compare two builds
         {
             if (manager.getBuildCount() < 2)
             {
@@ -339,14 +358,14 @@ int main()
             }
             break;
         }
-        case 9:
+        case 9: // full summary of a build
         {
             int index = pickBuild(manager);
             if (index != -1)
                 manager.getBuild(index)->display();
             break;
         }
-        case 0:
+        case 0: // exit
         {
             cout << "Goodbye!" << endl;
             break;

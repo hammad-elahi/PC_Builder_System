@@ -1,17 +1,21 @@
 #include "../include/CompatibilityChecker.h"
 
+// watts we guess the rest of the pc needs (cpu, drives, fans...)
 const int BASE_SYSTEM_POWER = 150;
 
+// cpu and motherboard need the same socket
 bool CompatibilityChecker::checkSocket(const PCBuild &build) const
 {
     return build.getProcessor()->getSocket() == build.getMotherboard()->getSocket();
 }
 
+// ram type must be the one the motherboard supports
 bool CompatibilityChecker::checkRam(const PCBuild &build) const
 {
     return build.getRam()->getType() == build.getMotherboard()->getRamType();
 }
 
+// board fits if the sizes match, or if the case is ATX (biggest, fits all)
 bool CompatibilityChecker::checkCase(const PCBuild &build) const
 {
     string boardSize = build.getMotherboard()->getCaseSize();
@@ -19,16 +23,20 @@ bool CompatibilityChecker::checkCase(const PCBuild &build) const
     return boardSize == caseSize || caseSize == "ATX";
 }
 
+// psu must cover the gpu plus the base power
 bool CompatibilityChecker::checkPower(const PCBuild &build) const
 {
     int needed = build.getGraphicsCard()->getPowerRequired() + BASE_SYSTEM_POWER;
     return build.getPowerSupply()->getWattage() >= needed;
 }
 
+// runs every check and prints pass or fail for each.
+// returns true only if all of them pass
 bool CompatibilityChecker::checkAll(const PCBuild &build) const
 {
     if (!build.isComplete())
     {
+        // the checks use every part, so a missing one would crash
         cout << "Cannot check: the build is incomplete." << endl;
         return false;
     }

@@ -1,6 +1,7 @@
 #pragma once
 #include "Component.h"
 
+// motherboard. its socket, ram type and case size decide which other parts fit
 class Motherboard : public Component
 {
 private:

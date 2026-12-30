@@ -1,6 +1,7 @@
 #include "../include/Catalogue.h"
 #include <iostream>
 
+// all the parts are written here by hand, no file or database
 Catalogue::Catalogue()
     : processors{Processor("Ryzen 5 7600", 229, "AM5", 6),
                  Processor("Ryzen 7 7700X", 299, "AM5", 8),
@@ -26,6 +27,8 @@ Catalogue::Catalogue()
 {
 }
 
+// wrong index gives nullptr, so the caller can check before using it.
+// the other getters work the same way
 Processor *Catalogue::getProcessor(int index)
 {
     if (index < 0 || index >= ITEM_COUNT)
@@ -75,6 +78,7 @@ PCCase *Catalogue::getPCCase(int index)
     return &pcCases[index];
 }
 
+// numbered from 1, the other display functions are the same
 void Catalogue::displayProcessors() const
 {
     cout << "--- Processors ---" << endl;

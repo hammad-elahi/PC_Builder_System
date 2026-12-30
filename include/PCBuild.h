@@ -9,9 +9,12 @@
 #include "PowerSupply.h"
 #include "PCCase.h"
 
+// one pc: a name and a pointer to each part picked.
+// the parts live in the Catalogue, a build never deletes them
 class PCBuild
 {
 private:
+    // nullptr means that part isn't picked yet
     string name;
     Processor *processor;
     Motherboard *motherboard;
@@ -22,6 +25,7 @@ private:
     PCCase *pcCase;
 
 public:
+    // default name is used if none is given
     PCBuild(string name = "Unnamed Build");
 
     string getName() const;
@@ -43,10 +47,13 @@ public:
     PowerSupply *getPowerSupply() const;
     PCCase *getPCCase() const;
 
+    // calculateTotal is overloaded: without tax, and with a tax rate in percent
     bool isComplete() const;
     double calculateTotal() const;
     double calculateTotal(double taxRate) const;
     void display() const;
+    // compares two builds by total price
     bool operator>(const PCBuild &other) const;
+    // short one line version, used when listing builds
     void displaySummary() const;
 };

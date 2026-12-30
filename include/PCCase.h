@@ -1,6 +1,7 @@
 #pragma once
 #include "Component.h"
 
+// pc case. caseSize is ATX or Micro-ATX
 class PCCase : public Component
 {
 private:

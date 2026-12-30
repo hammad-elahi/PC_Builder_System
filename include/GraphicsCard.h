@@ -1,6 +1,7 @@
 #pragma once
 #include "Component.h"
 
+// graphics card. powerRequired (in watts) is used for the power supply check
 class GraphicsCard : public Component
 {
 private:

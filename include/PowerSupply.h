@@ -1,6 +1,7 @@
 #pragma once
 #include "Component.h"
 
+// power supply. wattage is how much power it can give
 class PowerSupply : public Component
 {
 private:
